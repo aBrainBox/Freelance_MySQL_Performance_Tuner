@@ -11,11 +11,12 @@
 <style>
   .social-auth {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: var(--space-3);
     width: 100%;
   }
   .btn-social {
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -34,6 +35,9 @@
   .btn-social:hover {
     background: rgba(var(--primary-rgb), 0.05);
     border-color: var(--primary);
+  }
+  .auth-card .btn {
+    border-radius: var(--border-radius);
   }
   .divider {
     display: flex;

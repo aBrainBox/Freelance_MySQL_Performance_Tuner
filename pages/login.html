@@ -12,20 +12,21 @@
   <style>
     .social-auth {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       gap: var(--space-3);
       width: 100%;
     }
 
     .btn-social {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
       padding: 12px;
-      border-radius: var(--border-radius-md);
+      border-radius: var(--border-radius);
       border: 1px solid var(--border-color);
-      background: var(--card-bg);
+      background: var(--bg-card);
       color: var(--text-main);
       font-weight: 500;
       font-size: 0.9rem;
@@ -37,6 +38,10 @@
     .btn-social:hover {
       background: rgba(var(--primary-rgb), 0.05);
       border-color: var(--primary);
+    }
+
+    .auth-card .btn {
+      border-radius: var(--border-radius);
     }
 
     .divider {

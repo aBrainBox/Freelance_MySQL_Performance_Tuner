@@ -12,7 +12,7 @@ body.dark-mode {
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
-  --shadow-glow: 0 0 25px rgba(0, 245, 212, 0.08);
+  --shadow-glow: 0 0 25px rgba(var(--secondary-rgb), 0.08);
 }
 
 /* Specific elements that need visual refinement in Dark Mode */
@@ -48,7 +48,7 @@ body.dark-mode .toggle-btn:hover {
 
 body.dark-mode .sidebar-link:hover, 
 body.dark-mode .sidebar-link.active {
-  background: rgba(0, 245, 212, 0.08);
+  background: rgba(var(--secondary-rgb), 0.08);
   color: var(--secondary);
 }
 
@@ -58,6 +58,6 @@ body.dark-mode .nav-link.active {
 }
 
 body.dark-mode .btn-text:hover {
-  background: rgba(0, 245, 212, 0.08);
+  background: rgba(var(--secondary-rgb), 0.08);
   color: var(--secondary);
 }

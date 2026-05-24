@@ -26,7 +26,7 @@ function initDashboard() {
     uploadArea.addEventListener('dragover', (e) => {
       e.preventDefault();
       uploadArea.style.borderColor = 'var(--secondary)';
-      uploadArea.style.background = 'rgba(0, 245, 212, 0.05)';
+      uploadArea.style.background = 'rgba(var(--secondary-rgb), 0.05)';
     });
 
     uploadArea.addEventListener('dragleave', () => {
@@ -170,7 +170,7 @@ function renderQueries(queries) {
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
         <div id="optimized-stats-${query.id}" style="display: none; align-items: center; gap: var(--space-4);">
           <span style="color: var(--secondary); font-weight: 700;">✓ Optimized: ${query.optimizedDuration}</span>
-          <span style="background: rgba(0, 245, 212, 0.15); color: #02b39a; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 700;">${query.impact}</span>
+          <span style="background: rgba(var(--secondary-rgb), 0.15); color: #0284c7; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 700;">${query.impact}</span>
         </div>
         <button id="btn-test-${query.id}" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.75rem;" onclick="testOptimization(${query.id})">
           🚀 Test Index/Fix

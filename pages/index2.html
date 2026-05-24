@@ -52,7 +52,7 @@
   </header>
 
   <!-- SECTION 1: HERO (HOME 2 STYLE) -->
-  <section class="hero home-hero" style="background: radial-gradient(circle at top right, rgba(0, 245, 212, 0.05), transparent 50%);">
+  <section class="hero home-hero" style="background: radial-gradient(circle at top right, rgba(var(--secondary-rgb), 0.05), transparent 50%);">
     <div class="container hero-grid">
       <div class="hero-content">
         <div class="hero-tag">📈 100% RELIABLE DATABASE OPERATIONS</div>
@@ -87,7 +87,7 @@
               <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">IO Wait Queue</div>
               <div style="font-size: 1.2rem; font-weight: 800; color: var(--accent); margin-top: 2px;">18.4ms</div>
             </div>
-            <div class="card-glass" style="padding: 10px; flex: 1; text-align: center; border-color: rgba(0, 245, 212, 0.2); min-width: 120px;">
+            <div class="card-glass" style="padding: 10px; flex: 1; text-align: center; border-color: rgba(var(--secondary-rgb), 0.2); min-width: 120px;">
               <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Query Buffer</div>
               <div style="font-size: 1.2rem; font-weight: 800; color: var(--secondary); margin-top: 2px;">92% Hit</div>
             </div>
@@ -121,7 +121,7 @@ WHERE id IN (
           <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=500&q=80" alt="Optimized INNER JOIN Pattern" style="width: 100%; height: 160px; object-fit: cover; display: block;">
           <div style="padding: var(--space-6); flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
             <div style="font-size: 1.3rem; margin-bottom: 10px; color: var(--secondary); font-weight: 700;">Optimized INNER JOIN</div>
-            <pre style="text-align: left; background: rgba(0, 245, 212, 0.05); padding: 12px; border-radius: 8px; font-size: 0.8rem; width:100%; overflow-x: auto; margin-bottom: 10px;"><code style="color: var(--primary);">SELECT DISTINCT p.* 
+            <pre style="text-align: left; background: rgba(var(--secondary-rgb), 0.05); padding: 12px; border-radius: 8px; font-size: 0.8rem; width:100%; overflow-x: auto; margin-bottom: 10px;"><code style="color: var(--primary);">SELECT DISTINCT p.* 
 FROM products p 
 INNER JOIN order_items o 
   ON p.id = o.product_id 
