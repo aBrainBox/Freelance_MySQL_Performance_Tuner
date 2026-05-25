@@ -133,6 +133,43 @@
   }
 }
 
+/* --- AUTH PAGES RTL FIXES --- */
+
+/* Flip the eye‑icon toggle from right → left */
+[dir="rtl"] .password-toggle {
+  right: auto;
+  left: var(--space-4);
+}
+
+/* Swap the extra padding so it sits on the icon side */
+[dir="rtl"] .form-control.has-toggle {
+  padding-right: var(--space-4);
+  padding-left: calc(var(--space-10) + var(--space-2));
+}
+
+/* Divider pseudo‑element margins */
+[dir="rtl"] .divider::before {
+  margin-right: 0;
+  margin-left: 15px;
+}
+
+[dir="rtl"] .divider::after {
+  margin-left: 0;
+  margin-right: 15px;
+}
+
+/* Terms of Service inline margin flip */
+[dir="rtl"] a[style*="margin-left: 3px"] {
+  margin-left: 0 !important;
+  margin-right: 3px;
+}
+
+/* Auth footer text direction (Register here / Sign in here) */
+[dir="rtl"] .auth-card > p:last-of-type {
+  direction: rtl;
+  text-align: center;
+}
+
 @media (max-width: 480px) {
   [dir="rtl"] .auth-header-controls {
     right: auto;
