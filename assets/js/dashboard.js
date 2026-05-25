@@ -5,9 +5,59 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('dashboard-app')) {
+    initDashboardScrollFix();
     initDashboard();
   }
 });
+
+/* ==========================================================================
+   Dashboard-Only: Scroll-to-Top Fix for Mobile Navigation
+   The dashboard uses overflow:hidden on body with .dashboard-content-scroll
+   as the actual scroll container. On mobile, the browser can carry over
+   the visual scroll position to the next page. This fix intercepts link
+   clicks, fully resets scroll, then navigates manually.
+   ========================================================================== */
+function initDashboardScrollFix() {
+  // Disable browser's automatic scroll position restoration
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  // Intercept all real navigation links and force scroll reset before navigating
+  document.querySelectorAll('a[href]').forEach(function(link) {
+    var href = link.getAttribute('href');
+    // Only target real page navigation links
+    if (href && href !== '#' && !href.startsWith('javascript:') && !link.hasAttribute('data-tab')) {
+      link.addEventListener('click', function(e) {
+        // Only apply on mobile/tablet viewports
+        if (window.innerWidth > 1023) return;
+
+        e.preventDefault();
+
+        // Reset every possible scroll container
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        var scrollContainer = document.querySelector('.dashboard-content-scroll');
+        if (scrollContainer) {
+          scrollContainer.scrollTop = 0;
+        }
+        var dashMain = document.querySelector('.dashboard-main');
+        if (dashMain) {
+          dashMain.scrollTop = 0;
+        }
+
+        // Navigate after scroll reset is applied
+        var targetHref = link.href; // full resolved URL
+        requestAnimationFrame(function() {
+          window.location.href = targetHref;
+        });
+      });
+    }
+  });
+}
+
+
 
 function initDashboard() {
   const uploadArea = document.getElementById('upload-area');
@@ -293,6 +343,12 @@ function initTabs() {
       // Update header subtitle text
       if (headerSubtitle) {
         headerSubtitle.textContent = `— ${tabName.toUpperCase().replace('-', ' ')}`;
+      }
+
+      // Always scroll the content area back to top when switching tabs
+      const contentScroll = document.querySelector('.dashboard-content-scroll');
+      if (contentScroll) {
+        contentScroll.scrollTop = 0;
       }
 
       // If mobile, close the drawer when clicking links
